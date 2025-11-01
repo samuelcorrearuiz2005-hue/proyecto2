@@ -1,0 +1,9 @@
+<ActionBar title="Detalle del producto" class="action-bar"></ActionBar>
+
+<StackLayout class="p-10">
+  <Label [text]="'ID: ' + itemId" class="h3"></Label>
+  <Label [text]="'Nombre: ' + itemName" class="h3 m-t-8"></Label>
+  <Label [text]="'Categoría: ' + category" class="h3 m-t-8"></Label>
+
+  <Button text="Volver" class="btn btn-primary m-t-20" [nsRouterLink]="['/home']"></Button>
+</StackLayout>

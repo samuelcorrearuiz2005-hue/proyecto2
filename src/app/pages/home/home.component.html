@@ -1,0 +1,48 @@
+<ActionBar title="Inicio - Buscador" class="action-bar"></ActionBar>
+
+<StackLayout class="p-10">
+
+  <!-- Campo de búsqueda con two-way binding -->
+  <TextField [(ngModel)]="searchText"
+             hint="Buscar producto..."
+             class="input input-border m-b-10"></TextField>
+
+  <!-- ListView con plantilla anidada usando FlexboxLayout -->
+  <ListView [items]="filteredItems"
+            (pullToRefreshInitiated)="onPullToRefresh($event)">
+    <ng-template let-item="item">
+      <FlexboxLayout flexDirection="row"
+                     justifyContent="space-between"
+                     alignItems="center"
+                     padding="10"
+                     marginBottom="8"
+                     class="card">
+
+        <!-- Información del producto -->
+        <StackLayout>
+          <Label [text]="item.name" class="h3"></Label>
+          <Label [text]="'Categoría: ' + item.category" class="small"></Label>
+        </StackLayout>
+
+        <!-- Botones de acción -->
+        <StackLayout orientation="vertical">
+          <Button text="Detalles" (tap)="goDetail(item)" class="btn btn-primary"></Button>
+          <Button text="Categoría" class="btn btn-outline m-t-4" (tap)="openCategoryDialog(item)"></Button>
+        </StackLayout>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+
+  <!-- Botón para ir al formulario -->
+  <Button text="Ir al Formulario"
+          (tap)="goForm()"
+          class="btn btn-secondary m-t-20"></Button>
+
+  <!-- Ícono animado y con gesto -->
+  <Label text="🔄"
+         horizontalAlignment="center"
+         class="m-t-20 h2"
+         (tap)="animateIcon($event)"
+         (doubleTap)="onDoubleTap()"></Label>
+
+</StackLayout>

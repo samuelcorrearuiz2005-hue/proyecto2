@@ -1,0 +1,13 @@
+<ActionBar title="Formulario" class="action-bar"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-10">
+    <Label text="Formulario de usuario" class="h2 mb-4"></Label>
+
+    <TextField hint="Nombre" [(ngModel)]="nombre"></TextField>
+    <TextField hint="Correo" [(ngModel)]="email" keyboardType="email"></TextField>
+    <TextField hint="Edad" [(ngModel)]="edad" keyboardType="number"></TextField>
+
+    <Button text="Guardar" (tap)="guardar()" class="btn btn-primary mt-4"></Button>
+  </StackLayout>
+</ScrollView>
